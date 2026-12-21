@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Словообразование: -OR/-ER, -IST, -SHIP, -TY/-ITY, -NESS, -MENT, -ION</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 30px 15px;
+    color: #2d3436;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  h1 {
+    text-align: center; color: #fff; font-size: 1.9em;
+    margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .subtitle {
+    text-align: center; color: #e8e8ff;
+    margin-bottom: 25px; font-size: 1.05em;
+  }
+
+  .tabs {
+    display: flex; justify-content: center; gap: 6px;
+    margin-bottom: 25px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 11px 16px; border: none;
+    border-radius: 12px 12px 0 0;
+    font-size: 0.9em; font-weight: 700;
+    cursor: pointer; transition: all 0.2s;
+    font-family: inherit;
+    background: rgba(255,255,255,0.35);
+    color: #fff; border-bottom: 4px solid transparent;
+  }
+  .tab:hover { background: rgba(255,255,255,0.55); }
+  .tab.active {
+    background: #fff; color: #5b3fa0;
+    border-bottom: 4px solid #ffd966;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card {
+    background: #fff; border-radius: 18px; padding: 30px;
+    margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  }
+  .card h2 {
+    color: #5b3fa0; margin-bottom: 20px; font-size: 1.5em;
+    border-bottom: 3px solid #667eea; padding-bottom: 10px;
+  }
+  .instruction {
+    background: #f0f0ff; border-left: 4px solid #667eea;
+    padding: 12px 16px; border-radius: 8px;
+    margin-bottom: 20px; font-size: 0.95em; color: #444;
+  }
+  .instruction b { color: #5b3fa0; }
+
+  .word-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 10px; margin-bottom: 8px;
+    background: #fafafa; transition: background 0.2s; flex-wrap: wrap;
+  }
+  .word-row:hover { background: #f0f0ff; }
+  .verb {
+    font-weight: 600; color: #2d3436; min-width: 150px; font-size: 1.05em;
+  }
+  .arrow { color: #667eea; font-size: 1.2em; }
+  .answer-input {
+    flex: 1; min-width: 160px; padding: 9px 14px;
+    border: 2px solid #d0d0e0; border-radius: 8px;
+    font-size: 1em; transition: all 0.2s; outline: none;
+  }
+  .answer-input:focus {
+    border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.2);
+  }
+  .answer-input.correct { border-color: #27ae60; background: #eafaf0; }
+  .answer-input.wrong { border-color: #e74c3c; background: #fdeaea; }
+  .feedback { font-size: 1.1em; min-width: 24px; text-align: center; }
+  .feedback.ok { color: #27ae60; }
+  .feedback.no { color: #e74c3c; }
+
+  .badge {
+    display: inline-block; font-size: 0.7em; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; margin-left: 4px;
+    vertical-align: middle; letter-spacing: 0.3px;
+  }
+  .badge.count { background: #e8f5e9; color: #27ae60; border: 1px solid #a5d6a7; }
+  .badge.uncount { background: #fff3e0; color: #e65100; border: 1px solid #ffcc80; }
+  .badge.partial { background: #f3e5f5; color: #7b1fa2; border: 1px solid #ce93d8; }
+
+  .sentence-row {
+    padding: 14px; border-radius: 10px; margin-bottom: 10px;
+    background: #fafafa; line-height: 1.9; font-size: 1.05em;
+  }
+  .sentence-row.correct-row { background: #eafaf0; }
+  .sentence-row.wrong-row { background: #fdeaea; }
+  .blank-input {
+    border: none; border-bottom: 2px solid #667eea;
+    background: transparent; padding: 2px 6px;
+    font-size: 1em; width: 170px; text-align: center;
+    outline: none; transition: all 0.2s; color: #2d3436; font-family: inherit;
+  }
+  .blank-input:focus { border-bottom-color: #5b3fa0; background: #f0f0ff; }
+  .blank-input.correct {
+    border-bottom-color: #27ae60; background: #eafaf0;
+    color: #27ae60; font-weight: 600;
+  }
+  .blank-input.wrong {
+    border-bottom-color: #e74c3c; background: #fdeaea;
+    color: #e74c3c;
+  }
+  .hint { color: #999; font-size: 0.85em; margin-left: 6px; }
+
+  .btn {
+    padding: 12px 28px; border: none; border-radius: 10px;
+    font-size: 1.05em; font-weight: 600; cursor: pointer;
+    transition: all 0.2s; margin: 5px; font-family: inherit;
+  }
+  .btn-check {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+  }
+  .btn-check:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.5); }
+  .btn-reset { background: #e0e0e8; color: #444; }
+  .btn-reset:hover { background: #d0d0d8; }
+  .btn-bar { text-align: center; margin-top: 20px; }
+  .score {
+    text-align: center; font-size: 1.2em; font-weight: 700;
+    margin-top: 15px; padding: 12px; border-radius: 10px;
+    background: #f0f0ff; color: #5b3fa0; display: none;
+  }
+  .score.show { display: block; }
+  .score.perfect { background: #eafaf0; color: #27ae60; }
+  .score.middle { background: #fff8e1; color: #f39c12; }
+  .score.bad { background: #fdeaea; color: #e74c3c; }
+
+  .ex2-hint-bar {
+    text-align: center; color: #666; font-size: 0.9em;
+    margin-bottom: 15px; font-style: italic;
+  }
+  .legend {
+    text-align: center; margin-bottom: 15px; font-size: 0.85em; color: #666;
+  }
+  .legend .badge { font-size: 0.8em; }
+  @media (max-width: 600px) {
+    .verb { min-width: 110px; }
+    h1 { font-size: 1.2em; }
+    .card { padding: 20px; }
+    .tab { padding: 8px 10px; font-size: 0.75em; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Словообразование <span style="color:#ffd966">-OR/-ER · -IST · -SHIP · -TY/-ITY · -NESS · -MENT · -ION</span></h1>
+  <p class="subtitle">Образуйте существительные и вставьте их в предложения</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('er', this)">-OR / -ER</button>
+    <button class="tab" onclick="showTab('ist', this)">-IST</button>
+    <button class="tab" onclick="showTab('ship', this)">-SHIP</button>
+    <button class="tab" onclick="showTab('ty', this)">-TY / -ITY</button>
+    <button class="tab" onclick="showTab('ness', this)">-NESS</button>
+    <button class="tab" onclick="showTab('ment', this)">-MENT</button>
+    <button class="tab" onclick="showTab('ion', this)">-ION</button>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 1: -OR/-ER ================= -->
+  <div class="tab-panel active" id="panel-er">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого слова образуйте существительное со значением лица с помощью суффиксов <b>-or</b> / <b>-er</b>.
+        Все эти существительные <b>исчисляемые</b> — вводите с артиклем <b>a/an</b> (например: <i>a competitor</i>).
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-er-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('er')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('er')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-er"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное. Обратите внимание на смысл и число (единственное / множественное).
+        В скобках — подсказка-глагол.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (to compete) won the prize. → <b>a competitor</b></div>
+      <div id="ex2-er-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('er')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('er')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-er"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 2: -IST ================= -->
+  <div class="tab-panel" id="panel-ist">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого слова образуйте существительное со значением лица с помощью суффикса <b>-ist</b>.
+        Все эти существительные <b>исчисляемые</b> — вводите с артиклем <b>a/an</b> (например: <i>an artist</i>).
+      </div>
+      <div id="ex1-ist-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ist')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ist')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ist"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ist</b>.
+        Обратите внимание на смысл и число (единственное / множественное).
+        В скобках — подсказка-основа слова.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (art) painted a beautiful picture. → <b>artist</b></div>
+      <div id="ex2-ist-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ist')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ist')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ist"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 3: -SHIP ================= -->
+  <div class="tab-panel" id="panel-ship">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого слова образуйте существительное с помощью суффикса <b>-ship</b>.
+        <b>Внимание:</b> часть слов <b>исчисляемые</b> (нужен a/an), часть <b>неисчисляемые</b> (артикль не нужен).
+        Смотрите на пометку рядом со словом!
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-ship-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ship')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ship')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ship"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ship</b>.
+        Обратите внимание на смысл, число и исчисляемость.
+        В скобках — подсказка-основа слова.
+      </div>
+      <div class="ex2-hint-bar">Пример: Their ___ (friend) began at school. → <b>friendship</b></div>
+      <div id="ex2-ship-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ship')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ship')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ship"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 4: -TY/-ITY ================= -->
+  <div class="tab-panel" id="panel-ty">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого прилагательного образуйте существительное с помощью суффиксов <b>-ty</b> / <b>-ity</b>.
+        <b>Внимание:</b> большинство этих слов <b>неисчисляемые</b> — артикль <b>a/an НЕ нужен</b>!
+        Только некоторые (помечены <span class="badge count">исчисл.</span>) могут употребляться с артиклем.
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-ty-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ty')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ty')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ty"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ty</b> / <b>-ity</b>.
+        Обратите внимание на смысл, число и исчисляемость.
+        В скобках — подсказка-прилагательное.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (reliable) of the data is crucial. → <b>reliability</b></div>
+      <div id="ex2-ty-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ty')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ty')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ty"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 5: -NESS ================= -->
+  <div class="tab-panel" id="panel-ness">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого слова образуйте существительное с помощью суффикса <b>-ness</b>
+        (состояние, качество). <b>Внимание:</b> почти все эти слова <b>неисчисляемые</b> —
+        артикль <b>a/an НЕ нужен</b>! Исключения помечены <span class="badge count">исчисл.</span>.
+        Не забывайте: <i>happy → happiness</i> (y → i), <i>busy → business</i>.
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-ness-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ness')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ness')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ness"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ness</b>.
+        Обратите внимание на смысл, число и исчисляемость.
+        В скобках — подсказка-основа слова.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (dark) of the room frightened the child. → <b>darkness</b></div>
+      <div id="ex2-ness-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ness')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ness')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ness"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 6: -MENT ================= -->
+  <div class="tab-panel" id="panel-ment">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого глагола образуйте существительное с помощью суффикса <b>-ment</b>
+        (действие, результат, состояние). <b>Внимание:</b> часть слов <b>исчисляемые</b>
+        (нужен a/an), часть <b>неисчисляемые</b> (артикль не нужен). Смотрите на пометку!
+        Не забывайте: <i>to argue → argument</i> (без -e), <i>to develop → development</i>.
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-ment-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ment')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ment')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ment"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ment</b>.
+        Обратите внимание на смысл, число и исчисляемость.
+        В скобках — подсказка-глагол.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (to achieve) was celebrated by the whole team. → <b>achievement</b></div>
+      <div id="ex2-ment-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ment')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ment')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ment"></div>
+    </div>
+  </div>
+
+  <!-- ================= ПАНЕЛЬ 7: -ION ================= -->
+  <div class="tab-panel" id="panel-ion">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте существительное</h2>
+      <div class="instruction">
+        От каждого глагола образуйте существительное с помощью суффиксов <b>-ion / -tion / -sion</b>.
+        <b>Внимание:</b> часть слов <b>исчисляемые</b> (нужен a/an), часть <b>неисчисляемые</b>
+        (артикль не нужен). Смотрите на пометку!<br>
+        <b>Запомните чередования в корне:</b> <i>describe → description</i>, <i>decide → decision</i>,
+        <i>divide → division</i>, <i>admit → admission</i>, <i>discuss → discussion</i>.
+      </div>
+      <div class="legend">
+        <span class="badge count">исчисл.</span> — нужен a/an · 
+        <span class="badge uncount">неисчисл.</span> — без артикля · 
+        <span class="badge partial">⚠️ частично</span> — зависит от значения
+      </div>
+      <div id="ex1-ion-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx1('ion')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx1('ion')">Сбросить</button>
+      </div>
+      <div class="score" id="score1-ion"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте существительное</h2>
+      <div class="instruction">
+        Вставьте подходящее существительное с суффиксом <b>-ion / -tion / -sion</b>.
+        Обратите внимание на смысл, число, исчисляемость и <b>чередования в корне</b>.
+        В скобках — подсказка-глагол.
+      </div>
+      <div class="ex2-hint-bar">Пример: The ___ (to demonstrate) attracted many people. → <b>demonstration</b></div>
+      <div id="ex2-ion-list"></div>
+      <div class="btn-bar">
+        <button class="btn btn-check" onclick="checkEx2('ion')">Проверить</button>
+        <button class="btn btn-reset" onclick="resetEx2('ion')">Сбросить</button>
+      </div>
+      <div class="score" id="score2-ion"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==================== ДАННЫЕ ====================
+   count: true  — исчисляемое (нужен a/an в ед. ч.)
+   count: false — неисчисляемое (артикль не нужен)
+   count: "partial" — зависит от значения (принимаем оба варианта)
+   plural: true — в предложении требуется множественное число
+==================================================== */
+const data = {
+  er: {
+    ex1: [
+      { verb: "to compete", answer: "a competitor", count: true },
+      { verb: "to collect", answer: "a collector", count: true },
+      { verb: "to act", answer: "an actor", count: true },
+      { verb: "to create", answer: "a creator", count: true },
+      { verb: "to blog", answer: "a blogger", count: true },
+      { verb: "to direct", answer: "a director", count: true },
+      { verb: "to employ", answer: "an employer", count: true },
+      { verb: "to found", answer: "a founder", count: true },
+      { verb: "to invent", answer: "an inventor", count: true },
+      { verb: "to listen", answer: "a listener", count: true },
+      { verb: "to own", answer: "an owner", count: true },
+      { verb: "to protect", answer: "a protector", count: true },
+      { verb: "to research", answer: "a researcher", count: true },
+      { verb: "to view", answer: "a viewer", count: true },
+      { verb: "to visit", answer: "a visitor", count: true },
+      { verb: "to examine", answer: "an examiner", count: true },
+      { verb: "to programme", answer: "a programmer", count: true },
+      { verb: "to survive", answer: "a survivor", count: true },
+      { verb: "strange (adj)", answer: "a stranger", count: true }
+    ],
+    ex2: [
+      { before: "The", after: "(to compete) won first prize in the singing contest.", hint: "to compete", answer: "competitor", article: "a", count: true },
+      { before: "My grandfather is a famous stamp", after: "(to collect).", hint: "to collect", answer: "collector", article: "a", count: true },
+      { before: "He is a talented", after: "(to act) — he plays in many films.", hint: "to act", answer: "actor", article: "an", count: true },
+      { before: "The", after: "(to create) of this sculpture is a young artist.", hint: "to create", answer: "creator", article: "a", count: true },
+      { before: "Many", after: "(to blog) share their thoughts online every day.", hint: "to blog", answer: "bloggers", article: "", plural: true, count: true },
+      { before: "The", after: "(to direct) of the film received an award.", hint: "to direct", answer: "director", article: "a", count: true },
+      { before: "A good", after: "(to employ) cares about the workers.", hint: "to employ", answer: "employer", article: "a", count: true },
+      { before: "The", after: "(to found) of the company became very rich.", hint: "to found", answer: "founder", article: "a", count: true },
+      { before: "The", after: "(to invent) of the telephone was Alexander Bell.", hint: "to invent", answer: "inventor", article: "an", count: true },
+      { before: "A good", after: "(to listen) is always patient.", hint: "to listen", answer: "listener", article: "a", count: true },
+      { before: "The", after: "(to own) of the house invited us in.", hint: "to own", answer: "owner", article: "an", count: true },
+      { before: "The", after: "(to protect) saved the little bird.", hint: "to protect", answer: "protector", article: "a", count: true },
+      { before: "She is a well-known", after: "(to research) in the field of biology.", hint: "to research", answer: "researcher", article: "a", count: true },
+      { before: "Millions of", after: "(to view) watched the final match.", hint: "to view", answer: "viewers", article: "", plural: true, count: true },
+      { before: "The", after: "(to visit) left a comment in the guest book.", hint: "to visit", answer: "visitor", article: "a", count: true },
+      { before: "The", after: "(to examine) checked all the papers carefully.", hint: "to examine", answer: "examiner", article: "an", count: true },
+      { before: "The", after: "(to programme) fixed a bug in the code.", hint: "to programme", answer: "programmer", article: "a", count: true },
+      { before: "The only", after: "(to survive) of the crash was a small child.", hint: "to survive", answer: "survivor", article: "a", count: true },
+      { before: "There were many", after: "(to visit) at the museum on Sunday.", hint: "to visit", answer: "visitors", article: "", plural: true, count: true },
+      { before: "A", after: "(to strange) came to our door and asked for help.", hint: "strange (adj)", answer: "stranger", article: "a", count: true }
+    ]
+  },
+  ist: {
+    ex1: [
+      { verb: "active (adj)", answer: "an activist", count: true },
+      { verb: "art", answer: "an artist", count: true },
+      { verb: "to cycle", answer: "a cyclist", count: true },
+      { verb: "science", answer: "a scientist", count: true },
+      { verb: "piano", answer: "a pianist", count: true },
+      { verb: "feminism", answer: "a feminist", count: true },
+      { verb: "optimism", answer: "an optimist", count: true },
+      { verb: "chemistry", answer: "a chemist", count: true },
+      { verb: "ecology", answer: "an ecologist", count: true },
+      { verb: "drama", answer: "a dramatist", count: true }
+    ],
+    ex2: [
+      { before: "She is a well-known", after: "(active) for women's rights.", hint: "active", answer: "activist", article: "an", count: true },
+      { before: "The", after: "(art) painted a beautiful picture.", hint: "art", answer: "artist", article: "an", count: true },
+      { before: "My uncle is a keen", after: "(to cycle) — he rides 50 km a day.", hint: "to cycle", answer: "cyclist", article: "a", count: true },
+      { before: "A famous", after: "(science) discovered a new vaccine.", hint: "science", answer: "scientist", article: "a", count: true },
+      { before: "The", after: "(piano) played a wonderful concert.", hint: "piano", answer: "pianist", article: "a", count: true },
+      { before: "Many", after: "(feminism) fight for equal rights.", hint: "feminism", answer: "feminists", article: "", plural: true, count: true },
+      { before: "He is an eternal", after: "(optimism) — he never gives up.", hint: "optimism", answer: "optimist", article: "an", count: true },
+      { before: "The", after: "(chemistry) is testing a new medicine.", hint: "chemistry", answer: "chemist", article: "a", count: true },
+      { before: "Several", after: "(ecology) signed the petition to save the forest.", hint: "ecology", answer: "ecologists", article: "", plural: true, count: true },
+      { before: "This", after: "(drama) writes excellent plays for the theatre.", hint: "drama", answer: "dramatist", article: "a", count: true },
+      { before: "The", after: "(art) in the gallery amazed the visitors.", hint: "art", answer: "artists", article: "", plural: true, count: true },
+      { before: "A good", after: "(science) always asks questions.", hint: "science", answer: "scientist", article: "a", count: true }
+    ]
+  },
+  ship: {
+    ex1: [
+      { verb: "friend", answer: "a friendship", count: true },
+      { verb: "member", answer: "a membership", count: true },
+      { verb: "citizen", answer: "citizenship", count: false },
+      { verb: "leader", answer: "leadership", count: false },
+      { verb: "owner", answer: "ownership", count: false },
+      { verb: "partner", answer: "a partnership", count: true },
+      { verb: "champion", answer: "a championship", count: true },
+      { verb: "hard (adj)", answer: "a hardship", count: true },
+      { verb: "scholar", answer: "a scholarship", count: true },
+      { verb: "craft", answer: "craftsmanship", count: false },
+      { verb: "relation", answer: "a relationship", count: true },
+      { verb: "student", answer: "a studentship", count: "partial" },
+      { verb: "apprentice", answer: "an apprenticeship", count: true }
+    ],
+    ex2: [
+      { before: "Their", after: "(friend) began at school and lasted for years.", hint: "friend", answer: "friendship", article: "", count: true },
+      { before: "The", after: "(member) of the club costs 20 euros a year.", hint: "member", answer: "membership", article: "", count: true },
+      { before: "She received", after: "(citizen) after living in the country for five years.", hint: "citizen", answer: "citizenship", article: "", count: false },
+      { before: "A good", after: "(leader) inspires the whole team.", hint: "leader", answer: "leadership", article: "", count: false },
+      { before: "The", after: "(owner) of the land was disputed for years.", hint: "owner", answer: "ownership", article: "", count: false },
+      { before: "The two companies signed a", after: "(partner) agreement.", hint: "partner", answer: "partnership", article: "a", count: true },
+      { before: "The world", after: "(champion) takes place every four years.", hint: "champion", answer: "championship", article: "", count: true },
+      { before: "Many", after: "(hard) were faced by the early settlers.", hint: "hard", answer: "hardships", article: "", plural: true, count: true },
+      { before: "He won a", after: "(scholar) to study abroad.", hint: "scholar", answer: "scholarship", article: "a", count: true },
+      { before: "The", after: "(craft) of the old furniture amazed everyone.", hint: "craft", answer: "craftsmanship", article: "", count: false },
+      { before: "Their", after: "(relation) has lasted for over ten years.", hint: "relation", answer: "relationship", article: "", count: true },
+      { before: "Several", after: "(apprentice) were offered by local workshops.", hint: "apprentice", answer: "apprenticeships", article: "", plural: true, count: true },
+      { before: "The", after: "(student) at this university is very active.", hint: "student", answer: "studentship", article: "", count: "partial" },
+      { before: "Good", after: "(leader) is essential in any organisation.", hint: "leader", answer: "leadership", article: "", count: false },
+      { before: "Their", after: "(partner) began in 2010.", hint: "partner", answer: "partnership", article: "", count: true }
+    ]
+  },
+  ty: {
+    ex1: [
+      { verb: "reliable", answer: "reliability", count: false },
+      { verb: "possible", answer: "a possibility", count: true },
+      { verb: "responsible", answer: "a responsibility", count: true },
+      { verb: "flexible", answer: "flexibility", count: false },
+      { verb: "visible", answer: "visibility", count: false },
+      { verb: "electric", answer: "electricity", count: false },
+      { verb: "public", answer: "publicity", count: false },
+      { verb: "similar", answer: "a similarity", count: true },
+      { verb: "popular", answer: "popularity", count: false },
+      { verb: "active", answer: "an activity", count: true },
+      { verb: "creative", answer: "creativity", count: false },
+      { verb: "positive", answer: "positivity", count: false },
+      { verb: "curious", answer: "curiosity", count: "partial" },
+      { verb: "religious", answer: "religiosity", count: false },
+      { verb: "generous", answer: "generosity", count: false },
+      { verb: "certain", answer: "certainty", count: "partial" },
+      { verb: "various", answer: "a variety", count: true }
+    ],
+    ex2: [
+      { before: "The", after: "(reliable) of the data is crucial for the experiment.", hint: "reliable", answer: "reliability", article: "", count: false },
+      { before: "There is a", after: "(possible) that he will come later.", hint: "possible", answer: "possibility", article: "a", count: true },
+      { before: "Taking care of a pet is a big", after: "(responsible).", hint: "responsible", answer: "responsibility", article: "a", count: true },
+      { before: "The", after: "(flexible) of the schedule is very convenient.", hint: "flexible", answer: "flexibility", article: "", count: false },
+      { before: "The", after: "(visible) was poor because of the fog.", hint: "visible", answer: "visibility", article: "", count: false },
+      { before: "The city gets its", after: "(electric) from a nearby power station.", hint: "electric", answer: "electricity", article: "", count: false },
+      { before: "The film received a lot of", after: "(public) in the press.", hint: "public", answer: "publicity", article: "", count: false },
+      { before: "There is a strong", after: "(similar) between the two paintings.", hint: "similar", answer: "similarity", article: "a", count: true },
+      { before: "The", after: "(popular) of the singer grew rapidly.", hint: "popular", answer: "popularity", article: "", count: false },
+      { before: "Physical", after: "(active) is good for your health.", hint: "active", answer: "activity", article: "", count: true },
+      { before: "The", after: "(creative) of the young artist impressed everyone.", hint: "creative", answer: "creativity", article: "", count: false },
+      { before: "Her", after: "(positive) helped the whole team.", hint: "positive", answer: "positivity", article: "", count: false },
+      { before: "Children often show great", after: "(curious).", hint: "curious", answer: "curiosity", article: "", count: "partial" },
+      { before: "The", after: "(religious) of the community is very important here.", hint: "religious", answer: "religiosity", article: "", count: false },
+      { before: "Thank you for your", after: "(generous).", hint: "generous", answer: "generosity", article: "", count: false },
+      { before: "There is no", after: "(certain) about the date of the meeting.", hint: "certain", answer: "certainty", article: "", count: "partial" },
+      { before: "The shop offers a wide", after: "(various) of products.", hint: "various", answer: "variety", article: "a", count: true },
+      { before: "Several", after: "(possible) were discussed at the meeting.", hint: "possible", answer: "possibilities", article: "", plural: true, count: true },
+      { before: "Different", after: "(activity) are organised for children.", hint: "active", answer: "activities", article: "", plural: true, count: true },
+      { before: "The", after: "(responsible) for the project were divided among the staff.", hint: "responsible", answer: "responsibilities", article: "", plural: true, count: true }
+    ]
+  },
+  ness: {
+    ex1: [
+      { verb: "dark (adj)", answer: "darkness", count: false },
+      { verb: "happy (adj)", answer: "happiness", count: false },
+      { verb: "sad (adj)", answer: "sadness", count: false },
+      { verb: "kind (adj)", answer: "kindness", count: "partial" },
+      { verb: "weak (adj)", answer: "weakness", count: "partial" },
+      { verb: "ill (adj)", answer: "illness", count: "partial" },
+      { verb: "tired (adj)", answer: "tiredness", count: false },
+      { verb: "aware (adj)", answer: "awareness", count: false },
+      { verb: "conscious (adj)", answer: "consciousness", count: false },
+      { verb: "busy (adj)", answer: "business", count: "partial" },
+      { verb: "lazy (adj)", answer: "laziness", count: false },
+      { verb: "careless (adj)", answer: "carelessness", count: false },
+      { verb: "hopeless (adj)", answer: "hopelessness", count: false },
+      { verb: "endless (adj)", answer: "endlessness", count: false },
+      { verb: "to forgive", answer: "forgiveness", count: false },
+      { verb: "wit", answer: "witness", count: true }
+    ],
+    ex2: [
+      { before: "The", after: "(dark) of the room frightened the child.", hint: "dark", answer: "darkness", article: "", count: false },
+      { before: "Money cannot buy", after: "(happy).", hint: "happy", answer: "happiness", article: "", count: false },
+      { before: "There was a deep", after: "(sad) in her eyes.", hint: "sad", answer: "sadness", article: "", count: false },
+      { before: "Thank you for your", after: "(kind).", hint: "kind", answer: "kindness", article: "", count: "partial" },
+      { before: "Every person has their own", after: "(weak).", hint: "weak", answer: "weaknesses", article: "", plural: true, count: "partial" },
+      { before: "He missed school because of a serious", after: "(ill).", hint: "ill", answer: "illness", article: "an", count: "partial" },
+      { before: "After the long walk, a feeling of", after: "(tired) came over him.", hint: "tired", answer: "tiredness", article: "", count: false },
+      { before: "The campaign raised public", after: "(aware) of the problem.", hint: "aware", answer: "awareness", article: "", count: false },
+      { before: "The patient lost", after: "(conscious) after the accident.", hint: "conscious", answer: "consciousness", article: "", count: false },
+      { before: "He opened a small", after: "(busy) in the city centre.", hint: "busy", answer: "business", article: "a", count: "partial" },
+      { before: "His", after: "(lazy) annoyed his parents.", hint: "lazy", answer: "laziness", article: "", count: false },
+      { before: "The accident was caused by", after: "(careless).", hint: "careless", answer: "carelessness", article: "", count: false },
+      { before: "A feeling of", after: "(hopeless) filled his heart.", hint: "hopeless", answer: "hopelessness", article: "", count: false },
+      { before: "The", after: "(endless) of the desert amazed the travellers.", hint: "endless", answer: "endlessness", article: "", count: false },
+      { before: "She asked for", after: "(to forgive) for her mistake.", hint: "to forgive", answer: "forgiveness", article: "", count: false },
+      { before: "The", after: "(wit) was asked to describe the accident.", hint: "wit", answer: "witness", article: "a", count: true },
+      { before: "Several", after: "(wit) saw the car crash.", hint: "wit", answer: "witnesses", article: "", plural: true, count: true }
+    ]
+  },
+  ment: {
+    ex1: [
+      { verb: "to achieve", answer: "an achievement", count: true },
+      { verb: "to agree", answer: "an agreement", count: true },
+      { verb: "to develop", answer: "development", count: false },
+      { verb: "to improve", answer: "an improvement", count: true },
+      { verb: "to announce", answer: "an announcement", count: true },
+      { verb: "to govern", answer: "a government", count: true },
+      { verb: "to argue", answer: "an argument", count: true },
+      { verb: "to treat", answer: "treatment", count: "partial" },
+      { verb: "to entertain", answer: "entertainment", count: false },
+      { verb: "to amaze", answer: "amazement", count: false },
+      { verb: "to astonish", answer: "astonishment", count: false },
+      { verb: "to embarrass", answer: "embarrassment", count: false },
+      { verb: "to disappoint", answer: "disappointment", count: "partial" },
+      { verb: "to equip", answer: "equipment", count: false },
+      { verb: "to pay", answer: "a payment", count: true }
+    ],
+    ex2: [
+      { before: "The", after: "(to achieve) was celebrated by the whole team.", hint: "to achieve", answer: "achievement", article: "an", count: true },
+      { before: "The two companies signed an", after: "(to agree) yesterday.", hint: "to agree", answer: "agreement", article: "an", count: true },
+      { before: "The rapid", after: "(to develop) of the city surprised everyone.", hint: "to develop", answer: "development", article: "", count: false },
+      { before: "There is a noticeable", after: "(to improve) in his English.", hint: "to improve", answer: "improvement", article: "a", count: true },
+      { before: "The", after: "(to announce) of the results will be tomorrow.", hint: "to announce", answer: "announcement", article: "an", count: true },
+      { before: "The", after: "(to govern) decided to raise taxes.", hint: "to govern", answer: "government", article: "a", count: true },
+      { before: "They had a serious", after: "(to argue) about money.", hint: "to argue", answer: "argument", article: "an", count: true },
+      { before: "The new", after: "(to treat) worked well.", hint: "to treat", answer: "treatment", article: "", count: "partial" },
+      { before: "The", after: "(to entertain) was fantastic.", hint: "to entertain", answer: "entertainment", article: "", count: false },
+      { before: "To our", after: "(to amaze), he won the race.", hint: "to amaze", answer: "amazement", article: "", count: false },
+      { before: "She looked at him in", after: "(to astonish).", hint: "to astonish", answer: "astonishment", article: "", count: false },
+      { before: "He blushed with", after: "(to embarrass).", hint: "to embarrass", answer: "embarrassment", article: "", count: false },
+      { before: "To our great", after: "(to disappoint), the match was cancelled.", hint: "to disappoint", answer: "disappointment", article: "", count: "partial" },
+      { before: "The lab bought new", after: "(to equip) for the experiment.", hint: "to equip", answer: "equipment", article: "", count: false },
+      { before: "The", after: "(to pay) was made by bank transfer.", hint: "to pay", answer: "payment", article: "a", count: true },
+      { before: "Several", after: "(to achieve) were listed in his CV.", hint: "to achieve", answer: "achievements", article: "", plural: true, count: true },
+      { before: "The", after: "(to announce) were posted on the website.", hint: "to announce", answer: "announcements", article: "", plural: true, count: true },
+      { before: "Two", after: "(to pay) were sent by mistake.", hint: "to pay", answer: "payments", article: "", plural: true, count: true }
+    ]
+  },
+  ion: {
+    ex1: [
+      { verb: "to demonstrate", answer: "a demonstration", count: true },
+      { verb: "to inform", answer: "information", count: false },
+      { verb: "to educate", answer: "education", count: false },
+      { verb: "to celebrate", answer: "a celebration", count: true },
+      { verb: "to connect", answer: "a connection", count: true },
+      { verb: "to protect", answer: "protection", count: false },
+      { verb: "to inspect", answer: "an inspection", count: true },
+      { verb: "to expect", answer: "an expectation", count: "partial" },
+      { verb: "to prohibit", answer: "a prohibition", count: true },
+      { verb: "to compete", answer: "a competition", count: true },
+      { verb: "to contribute", answer: "a contribution", count: true },
+      { verb: "to execute", answer: "an execution", count: "partial" },
+      { verb: "to solve", answer: "a solution", count: true },
+      { verb: "to produce", answer: "production", count: false },
+      { verb: "to reduce", answer: "a reduction", count: true },
+      { verb: "to decide", answer: "a decision", count: true },
+      { verb: "to divide", answer: "a division", count: true },
+      { verb: "to provide", answer: "provision", count: "partial" },
+      { verb: "to conclude", answer: "a conclusion", count: true },
+      { verb: "to invade", answer: "an invasion", count: true },
+      { verb: "to confuse", answer: "confusion", count: false },
+      { verb: "to explode", answer: "an explosion", count: true },
+      { verb: "to admit", answer: "admission", count: "partial" },
+      { verb: "to commit", answer: "a commission", count: true },
+      { verb: "to permit", answer: "permission", count: false },
+      { verb: "to submit", answer: "submission", count: "partial" },
+      { verb: "to discuss", answer: "a discussion", count: true },
+      { verb: "to express", answer: "an expression", count: true },
+      { verb: "to describe", answer: "a description", count: true },
+      { verb: "to prescribe", answer: "a prescription", count: true },
+      { verb: "to define", answer: "a definition", count: true },
+      { verb: "to act", answer: "an action", count: true },
+      { verb: "to collect", answer: "a collection", count: true }
+    ],
+    ex2: [
+      { before: "The", after: "(to demonstrate) attracted many people to the square.", hint: "to demonstrate", answer: "demonstration", article: "a", count: true },
+      { before: "The", after: "(to inform) in the report was very useful.", hint: "to inform", answer: "information", article: "", count: false },
+      { before: "A good", after: "(to educate) is important for every child.", hint: "to educate", answer: "education", article: "", count: false },
+      { before: "The", after: "(to celebrate) lasted all night.", hint: "to celebrate", answer: "celebration", article: "a", count: true },
+      { before: "There is no", after: "(to connect) between these two facts.", hint: "to connect", answer: "connection", article: "", count: true },
+      { before: "The", after: "(to protect) of the environment is our duty.", hint: "to protect", answer: "protection", article: "", count: false },
+      { before: "The", after: "(to inspect) showed no problems with the car.", hint: "to inspect", answer: "inspection", article: "an", count: true },
+      { before: "His", after: "(to expect) were too high.", hint: "to expect", answer: "expectations", article: "", plural: true, count: "partial" },
+      { before: "The", after: "(to prohibit) on smoking was introduced last year.", hint: "to prohibit", answer: "prohibition", article: "a", count: true },
+      { before: "The", after: "(to compete) was very tough.", hint: "to compete", answer: "competition", article: "a", count: true },
+      { before: "He made a big", after: "(to contribute) to the project.", hint: "to contribute", answer: "contribution", article: "a", count: true },
+      { before: "The", after: "(to execute) of the plan took two weeks.", hint: "to execute", answer: "execution", article: "an", count: "partial" },
+      { before: "The", after: "(to solve) was found quickly.", hint: "to solve", answer: "solution", article: "a", count: true },
+      { before: "The", after: "(to produce) of oil has increased.", hint: "to produce", answer: "production", article: "", count: false },
+      { before: "The", after: "(to reduce) in prices surprised everyone.", hint: "to reduce", answer: "reduction", article: "a", count: true },
+      { before: "It was a difficult", after: "(to decide).", hint: "to decide", answer: "decision", article: "a", count: true },
+      { before: "The", after: "(to divide) of the country happened in 1947.", hint: "to divide", answer: "division", article: "a", count: true },
+      { before: "The", after: "(to provide) of food was organised by volunteers.", hint: "to provide", answer: "provision", article: "", count: "partial" },
+      { before: "In", after: "(to conclude), the project was a success.", hint: "to conclude", answer: "conclusion", article: "", count: true },
+      { before: "The", after: "(to invade) of the island took place at dawn.", hint: "to invade", answer: "invasion", article: "an", count: true },
+      { before: "There was a lot of", after: "(to confuse) about the date.", hint: "to confuse", answer: "confusion", article: "", count: false },
+      { before: "The", after: "(to explode) was heard across the city.", hint: "to explode", answer: "explosion", article: "an", count: true },
+      { before: "The", after: "(to admit) to the university is based on exams.", hint: "to admit", answer: "admission", article: "", count: "partial" },
+      { before: "The", after: "(to commit) met to discuss the new law.", hint: "to commit", answer: "commission", article: "a", count: true },
+      { before: "You need", after: "(to permit) to enter the building.", hint: "to permit", answer: "permission", article: "", count: false },
+      { before: "The", after: "(to submit) of documents is due tomorrow.", hint: "to submit", answer: "submission", article: "", count: "partial" },
+      { before: "The", after: "(to discuss) about the budget lasted two hours.", hint: "to discuss", answer: "discussion", article: "a", count: true },
+      { before: "His", after: "(to express) of surprise was obvious.", hint: "to express", answer: "expression", article: "an", count: true },
+      { before: "The", after: "(to describe) of the accident was very detailed.", hint: "to describe", answer: "description", article: "a", count: true },
+      { before: "The doctor wrote a", after: "(to prescribe) for the medicine.", hint: "to prescribe", answer: "prescription", article: "a", count: true },
+      { before: "The", after: "(to define) of the term was not clear.", hint: "to define", answer: "definition", article: "a", count: true },
+      { before: "The", after: "(to act) of the hero saved the child.", hint: "to act", answer: "action", article: "an", count: true },
+      { before: "His", after: "(to collect) of old coins is impressive.", hint: "to collect", answer: "collection", article: "", count: true },
+      { before: "Several", after: "(to demonstrate) were organised by the students.", hint: "to demonstrate", answer: "demonstrations", article: "", plural: true, count: true },
+      { before: "The", after: "(to inspect) were carried out last week.", hint: "to inspect", answer: "inspections", article: "", plural: true, count: true },
+      { before: "Many", after: "(to compete) take part in this event.", hint: "to compete", answer: "competitions", article: "", plural: true, count: true }
+    ]
+  }
+};
+
+/* ==================== ВКЛАДКИ ==================== */
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ==================== НОРМАЛИЗАЦИЯ ==================== */
+function normalize(s) {
+  return s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?]/g, '');
+}
+
+/* ==================== БЕЙДЖ ==================== */
+function badge(count) {
+  if (count === true) return '<span class="badge count">исчисл.</span>';
+  if (count === false) return '<span class="badge uncount">неисчисл.</span>';
+  return '<span class="badge partial">⚠️ частично</span>';
+}
+
+/* ==================== РЕНДЕР ==================== */
+function renderAll() {
+  ['er', 'ist', 'ship', 'ty', 'ness', 'ment', 'ion'].forEach(suffix => {
+    const ex1List = document.getElementById(`ex1-${suffix}-list`);
+    ex1List.innerHTML = '';
+    data[suffix].ex1.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      const placeholder = item.count === false ? 'без артикля' : (item.count === 'partial' ? 'a/an или без' : 'a/an ...');
+      row.innerHTML = `
+        <span class="verb">${item.verb} ${badge(item.count)}</span>
+        <span class="arrow">→</span>
+        <input class="answer-input" id="ex1-${suffix}-${i}" placeholder="${placeholder}" autocomplete="off">
+        <span class="feedback" id="ex1-${suffix}-fb-${i}"></span>
+      `;
+      ex1List.appendChild(row);
+    });
+
+    const ex2List = document.getElementById(`ex2-${suffix}-list`);
+    ex2List.innerHTML = '';
+    data[suffix].ex2.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'sentence-row';
+      row.id = `ex2-${suffix}-row-${i}`;
+      row.innerHTML = `
+        ${item.before}
+        <input class="blank-input" id="ex2-${suffix}-${i}" placeholder="..." autocomplete="off">
+        <span class="hint">${item.hint}</span>
+        ${item.after}
+      `;
+      ex2List.appendChild(row);
+    });
+  });
+}
+
+/* ==================== ПРОВЕРКА EX1 ==================== */
+function checkEx1(suffix) {
+  let correct = 0;
+  const items = data[suffix].ex1;
+  items.forEach((item, i) => {
+    const input = document.getElementById(`ex1-${suffix}-${i}`);
+    const fb = document.getElementById(`ex1-${suffix}-fb-${i}`);
+    const val = normalize(input.value);
+    const ans = normalize(item.answer);
+    let ok = false;
+    if (item.count === true) {
+      ok = (val === ans);
+    } else if (item.count === false) {
+      ok = (val === ans);
+    } else {
+      const noArt = normalize(item.answer.replace(/^(a|an)\s+/i, ''));
+      ok = (val === ans || val === noArt);
+    }
+    if (ok) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+      fb.textContent = '✓';
+      fb.className = 'feedback ok';
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+      fb.textContent = '✗';
+      fb.className = 'feedback no';
+    }
+  });
+  const score = document.getElementById(`score1-${suffix}`);
+  score.classList.add('show');
+  score.textContent = `Результат: ${correct} / ${items.length}`;
+  if (correct === items.length) score.className = 'score show perfect';
+  else if (correct >= items.length * 0.6) score.className = 'score show middle';
+  else score.className = 'score show bad';
+}
+
+/* ==================== ПРОВЕРКА EX2 ==================== */
+function checkEx2(suffix) {
+  let correct = 0;
+  const items = data[suffix].ex2;
+  items.forEach((item, i) => {
+    const input = document.getElementById(`ex2-${suffix}-${i}`);
+    const row = document.getElementById(`ex2-${suffix}-row-${i}`);
+    const val = normalize(input.value);
+    let allowed = [];
+    const base = normalize(item.answer);
+    if (item.plural) {
+      allowed.push(base);
+    } else if (item.count === false) {
+      allowed.push(base);
+    } else if (item.count === "partial") {
+      allowed.push(base);
+      if (item.article) allowed.push(normalize(item.article + ' ' + item.answer));
+    } else {
+      if (item.article) {
+        allowed.push(normalize(item.article + ' ' + item.answer));
+      } else {
+        allowed.push(base);
+      }
+    }
+    const ok = allowed.includes(val);
+    if (ok) {
+      input.classList.add('correct');
+      input.classList.remove('wrong');
+      row.classList.add('correct-row');
+      row.classList.remove('wrong-row');
+      correct++;
+    } else {
+      input.classList.add('wrong');
+      input.classList.remove('correct');
+      row.classList.add('wrong-row');
+      row.classList.remove('correct-row');
+    }
+  });
+  const score = document.getElementById(`score2-${suffix}`);
+  score.classList.add('show');
+  score.textContent = `Результат: ${correct} / ${items.length}`;
+  if (correct === items.length) score.className = 'score show perfect';
+  else if (correct >= items.length * 0.6) score.className = 'score show middle';
+  else score.className = 'score show bad';
+}
+
+/* ==================== СБРОС ==================== */
+function resetEx1(suffix) {
+  data[suffix].ex1.forEach((item, i) => {
+    const input = document.getElementById(`ex1-${suffix}-${i}`);
+    const fb = document.getElementById(`ex1-${suffix}-fb-${i}`);
+    input.value = '';
+    input.classList.remove('correct', 'wrong');
+    fb.textContent = '';
+    fb.className = 'feedback';
+  });
+  const score = document.getElementById(`score1-${suffix}`);
+  score.classList.remove('show');
+}
+
+function resetEx2(suffix) {
+  data[suffix].ex2.forEach((item, i) => {
+    const input = document.getElementById(`ex2-${suffix}-${i}`);
+    const row = document.getElementById(`ex2-${suffix}-row-${i}`);
+    input.value = '';
+    input.classList.remove('correct', 'wrong');
+    row.classList.remove('correct-row', 'wrong-row');
+  });
+  const score = document.getElementById(`score2-${suffix}`);
+  score.classList.remove('show');
+}
+
+/* ==================== СТАРТ ==================== */
+renderAll();
+</script>
+</body>
+</html>
